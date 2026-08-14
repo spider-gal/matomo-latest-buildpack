@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+set -eo pipefail
+BUILD_DIR=$1
+
+echo "-----> Downloading latest stable Matomo release"
+curl -sL https://builds.matomo.org/matomo.zip -o /tmp/matomo.zip
+
+echo "-----> Extracting Matomo"
+mkdir -p /tmp/matomo-extract
+unzip -q /tmp/matomo.zip -d /tmp/matomo-extract
+
+echo "-----> Copying Matomo into build dir"
+cp -r /tmp/matomo-extract/matomo/. "$BUILD_DIR"/
+
+rm -rf /tmp/matomo.zip /tmp/matomo-extract
+echo "-----> Matomo installed successfully"
